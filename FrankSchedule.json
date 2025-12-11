@@ -1,0 +1,45 @@
+[
+  {
+    "className": "Algebra II",
+    "teacher": "Johnson, Robert",
+    "roomNumber": "M201",
+    "period": 1,
+    "subjectArea": "Math"
+  },
+  {
+    "className": "Biology Lab",
+    "teacher": "Smith, Emily",
+    "roomNumber": "S101",
+    "period": 2,
+    "subjectArea": "Science"
+  },
+  {
+    "className": "World History",
+    "teacher": "Davis, Michael",
+    "roomNumber": "H102",
+    "period": 2,
+    "subjectArea": "History"
+  },
+  {
+    "className": "Computer Science",
+    "teacher": "Lee, Jennifer",
+    "roomNumber": "C114",
+    "period": 3,
+    "subjectArea": "Technology"
+  },
+  {
+    "className": "American Literature",
+    "teacher": "Wilson, David",
+    "roomNumber": "E202",
+    "period": 4,
+    "subjectArea": "English"
+  },
+  {
+    "className": "Basketball",
+    "teacher": "Taylor, Chris",
+    "roomNumber": "GYM",
+    "period": 7,
+    "subjectArea": "Physical Education"
+  }
+]
+    

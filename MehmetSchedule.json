@@ -1,0 +1,44 @@
+[
+  {
+    "className": "Geometry",
+    "teacher": "Brown, Lisa",
+    "roomNumber": "M202",
+    "period": 1,
+    "subjectArea": "Math"
+  },
+  {
+    "className": "Chemistry",
+    "teacher": "Garcia, Antonio",
+    "roomNumber": "S102",
+    "period": 2,
+    "subjectArea": "Science"
+  },
+  {
+    "className": "US Government",
+    "teacher": "Miller, Karen",
+    "roomNumber": "H103",
+    "period": 2,
+    "subjectArea": "History"
+  },
+  {
+    "className": "Digital Media",
+    "teacher": "Anderson, Brian",
+    "roomNumber": "C115",
+    "period": 3,
+    "subjectArea": "Technology"
+  },
+  {
+    "className": "Creative Writing",
+    "teacher": "Thompson, Sarah",
+    "roomNumber": "E203",
+    "period": 4,
+    "subjectArea": "English"
+  },
+  {
+    "className": "Soccer",
+    "teacher": "Martinez, Jose",
+    "roomNumber": "FIELD",
+    "period": 7,
+    "subjectArea": "Physical Education"
+  }
+]

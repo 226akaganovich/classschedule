@@ -1,0 +1,44 @@
+[
+  {
+    "className": "Work Based Learning",
+    "teacher": "Giordano, Teresa",
+    "roomNumber": "D105",
+    "period": 1,
+    "subjectArea": "Career"
+  },
+  {
+    "className": "Fine Art 1 (S1)",
+    "teacher": "Boyle, Maxx",
+    "roomNumber": "A102",
+    "period": 2,
+    "subjectArea": "Art"
+  },
+  {
+    "className": "Applied Art 1 (S2)",
+    "teacher": "Roth, Alexis",
+    "roomNumber": "A103",
+    "period": 2,
+    "subjectArea": "Art"
+  },
+  {
+    "className": "Honors NJIT IS219 Advanced Website Development (W)",
+    "teacher": "Herbert, Megan",
+    "roomNumber": "B114",
+    "period": 3,
+    "subjectArea": "Technology"
+  },
+  {
+    "className": "English 4",
+    "teacher": "Giblin, Patrick",
+    "roomNumber": "E101",
+    "period": 4,
+    "subjectArea": "English"
+  },
+  {
+    "className": "Physical Education 12 Lab (Q2)",
+    "teacher": "Hastings, Nicolyn",
+    "roomNumber": "GYM",
+    "period": 7,
+    "subjectArea": "Physical Education"
+  }
+]

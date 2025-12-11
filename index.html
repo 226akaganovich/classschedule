@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Class Schedule</title>
+
+  <!-- BOOTSTRAP -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  >
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-light">
+
+  <div class="container py-4">
+    <h1 class="text-center mb-3">Class Schedules Viewer</h1>
+    <p class="text-center text-muted">
+      Press <strong>1–4</strong> on your keyboard to switch between schedules.
+    </p>
+
+    <div id="status"></div>
+
+    <div id="scheduleContainer" class="row g-3">
+      <!-- Cards will be injected here -->
+    </div>
+  </div>
+
+  <script>
+    // ---------------------------------------------------------------
+    // JSON file names (your schedule + 3 friends)
+    // ---------------------------------------------------------------
+    const mySchedule = "AidenSchedule.json";
+    const friend1 = "FrankSchedule.json";
+    const friend2 = "MehmetSchedule.json";
+    const friend3 = "MehmetSchedule.json";
+
+    // Store them in an array for easy switching
+    const files = [mySchedule, friend1, friend2, friend3];
+
+    const container = document.getElementById("scheduleContainer");
+    const status = document.getElementById("status");
+
+    // ---------------------------------------------------------------
+    // Async function to load a JSON file
+    // fileName → string sent as parameter (required by rubric)
+    // Template literal used to build path: `./json/${fileName}`
+    // ---------------------------------------------------------------
+    async function loadSchedule(fileName) {
+
+      // Show loading message
+      status.innerHTML = `
+        <div class="alert alert-info">Loading schedule...</div>
+      `;
+
+      container.innerHTML = ""; // clear previous cards
+
+      try {
+        const response = await fetch(`./${fileName}`);
+
+        // If fetch fails (404, etc.)
+        if (!response.ok) {
+          throw new Error("Cannot load JSON file.");
+        }
+
+        const data = await response.json();
+
+        // OPTIONAL: Sort by period
+        data.sort((a, b) => a.period - b.period);
+
+        status.innerHTML = ""; // clear loading message
+
+        // Build cards using insertAdjacentHTML
+        data.forEach(cls => {
+          const cardHTML = `
+            <div class="col-md-4">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title">${cls.className}</h5>
+                  <p class="card-text">
+                    <strong>Period:</strong> ${cls.period}<br>
+                    <strong>Teacher:</strong> ${cls.teacher}<br>
+                    <strong>Room:</strong> ${cls.roomNumber}<br>
+                    <strong>Subject:</strong> ${cls.subjectArea}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+
+          container.insertAdjacentHTML("beforeend", cardHTML);
+        });
+
+      } catch (err) {
+        status.innerHTML = `
+          <div class="alert alert-danger">
+            Error loading schedule. Please try again.
+          </div>
+        `;
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // AUTO-LOAD your schedule when page opens
+    // ---------------------------------------------------------------
+    loadSchedule(files[0]); // your schedule loads first
+
+    // ---------------------------------------------------------------
+    // NON-BUTTON EVENT: keydown (press 1–4 to switch schedules)
+    // ---------------------------------------------------------------
+    document.addEventListener("keydown", (e) => {
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const index = parseInt(e.key) - 1;
+        loadSchedule(files[index]);
+      }
+    });
+  </script>
+</body>
+</html>
